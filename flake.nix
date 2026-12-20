@@ -12,7 +12,7 @@
       packages = forAllSystems (pkgs: rec {
         cr0 = pkgs.buildGoModule {
           pname = "cr0";
-          version = "0-unstable-${self.shortRev or self.dirtyShortRev or "dirty"}";
+          version = "0.1.0-unstable-${self.shortRev or self.dirtyShortRev or "dirty"}";
           src = ./.;
           vendorHash = "sha256-iaXTbMZzgL7u4bLfP0GqCv/pdp1eGfzeNGp5PY9IANA=";
           subPackages = [ "cmd/cr0" ];

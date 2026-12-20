@@ -35,7 +35,7 @@ import/export and an interactive TUI.
 
 ```sh
 curl -fsSL https://szmelc-inc.github.io/SAUR/add | sudo bash   # once: adds [saur] to pacman.conf
-sudo pacman -S cr0-git
+sudo pacman -S cr0
 ```
 
 **Nix**: `nix run github:Szmelc-INC/CR0N0S` or `nix profile install github:Szmelc-INC/CR0N0S`.
