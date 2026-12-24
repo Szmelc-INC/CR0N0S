@@ -121,7 +121,7 @@ type Prepared struct {
 	Argv []string
 	Dir  string
 	Env  []string
-	Cred *syscall.Credential
+	Cred *credential // another user to run as; only the root daemon on Unix sets it
 }
 
 // Prepare applies user, directory, environment and privilege settings.
@@ -171,7 +171,7 @@ func (r *Runner) Prepare(j *model.Job, argv []string) (*Prepared, error) {
 	return p, nil
 }
 
-func lookupCred(name string) (*syscall.Credential, string, error) {
+func lookupCred(name string) (*credential, string, error) {
 	u, err := user.Lookup(name)
 	if err != nil {
 		return nil, "", err
@@ -186,7 +186,7 @@ func lookupCred(name string) (*syscall.Credential, string, error) {
 			}
 		}
 	}
-	return &syscall.Credential{Uid: uint32(uid), Gid: uint32(gid), Groups: groups}, u.HomeDir, nil
+	return newCredential(uint32(uid), uint32(gid), groups), u.HomeDir, nil
 }
 
 type capped struct {
@@ -217,8 +217,7 @@ func Exec(ctx context.Context, p *Prepared, timeout time.Duration) Result {
 	var out capped
 	cmd := exec.CommandContext(ctx, p.Argv[0], p.Argv[1:]...)
 	cmd.Dir, cmd.Env, cmd.Stdout, cmd.Stderr = p.Dir, p.Env, &out, &out
-	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true, Credential: p.Cred}
-	cmd.Cancel = func() error { return syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL) }
+	procAttr(cmd, p.Cred)
 	err := cmd.Run()
 	res := Result{Output: out.buf.String()}
 	var ee *exec.ExitError
