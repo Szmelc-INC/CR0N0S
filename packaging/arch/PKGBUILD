@@ -1,7 +1,7 @@
 # Maintainer: SilverX <serainox@gmail.com>
 pkgname=cr0
 _repo=CR0N0S
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="A better cron: dynamic job scheduler with conditions, hooks, reminders, history ledger and TUI"
 arch=('x86_64' 'aarch64')
