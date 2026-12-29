@@ -31,7 +31,7 @@ import/export and an interactive TUI.
 
 [![nix](https://github.com/Szmelc-INC/CR0N0S/actions/workflows/nix.yml/badge.svg)](https://github.com/Szmelc-INC/CR0N0S/actions/workflows/nix.yml)
 
-**Arch Linux** via [SAUR](https://github.com/Szmelc-INC/SAUR) (binary, shell completions and docs):
+**Arch Linux** via [SAUR](https://github.com/Szmelc-INC/SAUR) (binary, menu launcher, icon, shell completions and docs):
 
 ```sh
 curl -fsSL https://szmelc-inc.github.io/SAUR/add | sudo bash   # once: adds [saur] to pacman.conf
@@ -43,7 +43,8 @@ sudo pacman -S cr0
 **From source**:
 
 ```sh
-make install            # builds ./cr0 and copies it to ~/.local/bin
+make install            # builds ./cr0, installs it with its icon and menu launcher to ~/.local
+make install DESKTOP=1  # the same, plus a shortcut on the desktop
 cr0 service install     # writes the systemd user unit
 systemctl --user daemon-reload && systemctl --user enable --now cr0.service
 ```

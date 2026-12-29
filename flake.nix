@@ -24,6 +24,11 @@
             installShellCompletion cr0.{bash,zsh,fish}
             install -Dm644 README.md -t $out/share/doc/cr0
             install -Dm644 examples/*.toml -t $out/share/doc/cr0/examples
+            install -Dm644 packaging/desktop/szmelc-cr0.desktop -t $out/share/applications
+            install -Dm644 packaging/desktop/cr0.svg -t $out/share/icons/hicolor/scalable/apps
+            for s in 256 128 64 32; do
+              install -Dm644 packaging/desktop/cr0-$s.png $out/share/icons/hicolor/''${s}x$s/apps/cr0.png
+            done
           '';
           meta = {
             description = "A better cron: dynamic job scheduler with conditions, hooks, reminders, history ledger and TUI";

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=CR0N0S
+GenericName=Job scheduler
+Comment=Schedule, track and inspect jobs: a better cron
+Exec=cr0 ui
+Icon=cr0
+Terminal=true
+Categories=System;ConsoleOnly;X-Szmelc;
+Keywords=szmelc;cr0;cron;scheduler;jobs;timer;
+StartupNotify=false
